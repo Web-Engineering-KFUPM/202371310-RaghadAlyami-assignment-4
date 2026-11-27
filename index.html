@@ -222,6 +222,119 @@
                                         A simple pedestrian light project implemented on an FPGA board to simulate
                                         pedestrian crossing signals. The project applied digital logic concepts to a practical hardware application.
                                     </p>
+
+<!-- FPGA Interactive Simulation -->
+<div class="fpga-demo">
+
+    <div class="fpga-header">
+        <h5>Pedestrian Crossing System</h5>
+        <p>Interactive FPGA Project Simulation</p>
+    </div>
+
+    <div class="fpga-body">
+
+        <p class="fpga-intro">
+            Press the crossing button to see how the
+            traffic and pedestrian signals change.
+        </p>
+
+        <div class="fpga-signals">
+
+            <!-- Vehicle traffic light -->
+            <div class="fpga-signal-group">
+
+                <h6>Vehicles</h6>
+
+                <div class="traffic-light">
+
+                    <div id="fpga-car-red"
+                         class="fpga-light red"></div>
+
+                    <div id="fpga-car-yellow"
+                         class="fpga-light yellow"></div>
+
+                    <div id="fpga-car-green"
+                         class="fpga-light green active"></div>
+
+                </div>
+
+                <p id="fpga-car-status">Go</p>
+
+            </div>
+
+            <!-- Pedestrian traffic light -->
+            <div class="fpga-signal-group">
+
+                <h6>Pedestrians</h6>
+
+                <div class="pedestrian-light">
+
+                    <div id="fpga-ped-red"
+                         class="fpga-light red active">
+                        STOP
+                    </div>
+
+                    <div id="fpga-ped-green"
+                         class="fpga-light green">
+                        WALK
+                    </div>
+
+                </div>
+
+                <p id="fpga-ped-status">Wait</p>
+
+            </div>
+
+        </div>
+
+        <!-- Current system status -->
+        <div class="fpga-status-panel" role="status">
+
+            <span>System Status</span>
+
+            <p id="fpga-status">
+                Vehicles may proceed.
+            </p>
+
+            <div id="fpga-countdown-panel" hidden>
+
+                <p>
+                    Crossing time:
+                    <strong id="fpga-countdown">5</strong>
+                    seconds
+                </p>
+
+                <progress id="fpga-progress"
+                          aria-label="Crossing time remaining"
+                          value="5"
+                          max="5">
+                </progress>
+
+            </div>
+
+        </div>
+
+        <!-- Simulation controls -->
+        <div class="fpga-controls">
+
+            <button type="button" id="fpga-request-btn">
+                Request Crossing
+            </button>
+
+            <button type="button" id="fpga-reset-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <p class="fpga-disclaimer">
+            Educational simulation of pedestrian
+            crossing logic. Not a real traffic controller.
+        </p>
+
+    </div>
+</div>
+
                                 </div>
                             </div>
                         </div>

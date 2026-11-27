@@ -496,10 +496,7 @@ function createWasmOrder(professionalId) {
         wasmService.options[wasmService.selectedIndex].textContent;
 
     const serviceDetails = wasmDetails.value.trim();
-    console.log("Raw value:", JSON.stringify(wasmDetails.value));
-    console.log("Trimmed value:", JSON.stringify(serviceDetails));
-    console.log("Length:", serviceDetails.length);
-
+    
     // Generate a sample order number
     const orderNumber = "WASM-" + Date.now().toString().slice(-6);
 
@@ -590,3 +587,288 @@ wasmService.addEventListener("change", function() {
 
 // Reset button
 wasmResetBtn.addEventListener("click", resetWasmDemo);
+
+
+// ----- FPGA Pedestrian Crossing Simulation -----
+
+// Get vehicle traffic lights
+const fpgaCarRed =
+    document.getElementById("fpga-car-red");
+
+const fpgaCarYellow =
+    document.getElementById("fpga-car-yellow");
+
+const fpgaCarGreen =
+    document.getElementById("fpga-car-green");
+
+// Get pedestrian traffic lights
+const fpgaPedRed =
+    document.getElementById("fpga-ped-red");
+
+const fpgaPedGreen =
+    document.getElementById("fpga-ped-green");
+
+// Get status elements
+const fpgaCarStatus =
+    document.getElementById("fpga-car-status");
+
+const fpgaPedStatus =
+    document.getElementById("fpga-ped-status");
+
+const fpgaStatus =
+    document.getElementById("fpga-status");
+
+// Get countdown elements
+const fpgaCountdownPanel =
+    document.getElementById("fpga-countdown-panel");
+
+const fpgaCountdown =
+    document.getElementById("fpga-countdown");
+
+const fpgaProgress =
+    document.getElementById("fpga-progress");
+
+// Get control buttons
+const fpgaRequestBtn =
+    document.getElementById("fpga-request-btn");
+
+const fpgaResetBtn =
+    document.getElementById("fpga-reset-btn");
+
+
+// Simulation state and timer variables
+
+let fpgaState = "idle";
+
+let fpgaTimeoutId = null;
+
+let fpgaIntervalId = null;
+
+let fpgaRemainingTime = 0;
+
+// Store the duration of the pedestrian crossing
+const FPGA_CROSSING_TIME = 5;
+
+
+// Update the vehicle and pedestrian traffic lights
+function setFpgaLights(carColor, pedColor) {
+
+    // Remove the active class from every light
+    fpgaCarRed.classList.remove("active");
+    fpgaCarYellow.classList.remove("active");
+    fpgaCarGreen.classList.remove("active");
+
+    fpgaPedRed.classList.remove("active");
+    fpgaPedGreen.classList.remove("active");
+
+    // Activate the correct vehicle light
+    if (carColor === "red") {
+
+        fpgaCarRed.classList.add("active");
+        fpgaCarStatus.textContent = "Stop";
+
+    } else if (carColor === "yellow") {
+
+        fpgaCarYellow.classList.add("active");
+        fpgaCarStatus.textContent = "Prepare to stop";
+
+    } else if (carColor === "green") {
+
+        fpgaCarGreen.classList.add("active");
+        fpgaCarStatus.textContent = "Go";
+
+    }
+
+    // Activate the correct pedestrian light
+    if (pedColor === "red") {
+
+        fpgaPedRed.classList.add("active");
+        fpgaPedStatus.textContent = "Wait";
+
+    } else if (pedColor === "green") {
+
+        fpgaPedGreen.classList.add("active");
+        fpgaPedStatus.textContent = "Walk";
+
+    }
+}
+
+
+// Change the current simulation state
+function setFpgaState(state) {
+
+    fpgaState = state;
+
+    // Hide the countdown unless pedestrians are crossing
+    fpgaCountdownPanel.hidden = true;
+
+    switch (state) {
+
+        case "idle":
+
+            setFpgaLights("green", "red");
+
+            fpgaStatus.textContent =
+                "Vehicles may proceed.";
+
+            fpgaRequestBtn.disabled = false;
+
+            break;
+
+        case "yellow":
+
+            setFpgaLights("yellow", "red");
+
+            fpgaStatus.textContent =
+                "Vehicles are preparing to stop.";
+
+            fpgaRequestBtn.disabled = true;
+
+            break;
+
+        case "all-red":
+
+            setFpgaLights("red", "red");
+
+            fpgaStatus.textContent =
+                "All traffic stopped. Please wait.";
+
+            break;
+
+        case "crossing":
+
+            setFpgaLights("red", "green");
+
+            fpgaStatus.textContent =
+                "Pedestrians may cross.";
+
+            fpgaCountdownPanel.hidden = false;
+
+            break;
+
+        case "finishing":
+
+            setFpgaLights("red", "red");
+
+            fpgaStatus.textContent =
+                "Crossing completed. Resuming traffic.";
+
+            break;
+    }
+}
+
+
+// Start the pedestrian crossing countdown
+function startFpgaCountdown() {
+
+    setFpgaState("crossing");
+
+    // Initialize the remaining crossing time
+    fpgaRemainingTime = FPGA_CROSSING_TIME;
+
+    fpgaCountdown.textContent = fpgaRemainingTime;
+
+    fpgaProgress.value = fpgaRemainingTime;
+    fpgaProgress.max = FPGA_CROSSING_TIME;
+
+    // Update the countdown every second
+    fpgaIntervalId = setInterval(() => {
+
+        fpgaRemainingTime--;
+
+        fpgaCountdown.textContent =
+            fpgaRemainingTime;
+
+        fpgaProgress.value =
+            fpgaRemainingTime;
+
+        // End the countdown when time reaches zero
+        if (fpgaRemainingTime <= 0) {
+
+            clearInterval(fpgaIntervalId);
+
+            fpgaIntervalId = null;
+
+            setFpgaState("finishing");
+
+            // Resume normal traffic after one second
+            fpgaTimeoutId = setTimeout(() => {
+
+                fpgaTimeoutId = null;
+
+                setFpgaState("idle");
+
+            }, 1000);
+        }
+
+    }, 1000);
+}
+
+// Begin the crossing sequence
+function requestFpgaCrossing() {
+
+    // Ignore requests if a crossing is already active
+    if (fpgaState !== "idle") {
+        return;
+    }
+
+    // First, switch the vehicles to yellow
+    setFpgaState("yellow");
+
+    // After two seconds, stop all traffic
+    fpgaTimeoutId = setTimeout(() => {
+
+        setFpgaState("all-red");
+
+        // Wait one second before allowing pedestrians to cross
+        fpgaTimeoutId = setTimeout(() => {
+
+            fpgaTimeoutId = null;
+
+            startFpgaCountdown();
+
+        }, 1000);
+
+    }, 2000);
+}
+
+
+// Reset the simulation and cancel active timers
+function resetFpgaSimulation() {
+
+    // Cancel any scheduled state transition
+    clearTimeout(fpgaTimeoutId);
+
+    // Cancel the repeating countdown
+    clearInterval(fpgaIntervalId);
+
+    // Clear the stored timer IDs
+    fpgaTimeoutId = null;
+    fpgaIntervalId = null;
+
+    // Reset the countdown values
+    fpgaRemainingTime = 0;
+
+    fpgaCountdown.textContent =
+        FPGA_CROSSING_TIME;
+
+    fpgaProgress.value =
+        FPGA_CROSSING_TIME;
+
+    // Return to normal traffic flow
+    setFpgaState("idle");
+}
+// Connect simulation control buttons
+
+fpgaRequestBtn.addEventListener(
+    "click",
+    requestFpgaCrossing
+);
+
+fpgaResetBtn.addEventListener(
+    "click",
+    resetFpgaSimulation
+);
+
+// Initialize the simulation when the page loads
+setFpgaState("idle");
