@@ -491,7 +491,7 @@ function createWasmOrder(professionalId) {
         return;
     }
 
-    // Get the readable service name from the dropdown
+
     const serviceName =
         wasmService.options[wasmService.selectedIndex].textContent;
 
