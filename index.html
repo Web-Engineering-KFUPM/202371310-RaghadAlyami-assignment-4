@@ -120,6 +120,76 @@
                                         It helps business owners find professionals for their branding and creative needs, while allowing
                                         professionals to showcase their work and services.
                                     </p>
+
+<!-- Interactive Wasm Demo -->
+<div class="wasm-demo">
+
+    <div class="wasm-header">
+        <span class="wasm-logo" lang="ar">وسم</span>
+        <h5>Start Service</h5>
+    </div>
+
+    <div class="wasm-body">
+
+        <p class="wasm-intro">
+            Explore a simplified version of my original Figma prototype.
+        </p>
+
+        <!-- Service selection -->
+        <div class="wasm-panel">
+
+            <label for="wasm-service">Choose a Service</label>
+
+            <select id="wasm-service">
+                <option value="">How can we serve you today?</option>
+                <option value="logo">Logo Design</option>
+                <option value="web">Web Design</option>
+                <option value="content">Content Writing</option>
+            </select>
+
+            <label for="wasm-details">Service Details</label>
+
+            <textarea
+                id="wasm-details"
+                rows="3"
+                maxlength="300"
+                placeholder="Tell us about your vision, budget, goals..."></textarea>
+
+            <button type="button" id="wasm-search-btn">
+                Find Professionals
+            </button>
+
+            <p id="wasm-feedback" role="status"></p>
+
+        </div>
+
+        <!-- Matching professionals -->
+        <div id="wasm-results" hidden>
+            <h5>Professionals</h5>
+            <div id="wasm-professionals"></div>
+        </div>
+
+        <!-- Order confirmation -->
+        <div id="wasm-order" hidden>
+            <h5>Orders Status</h5>
+
+            <div class="wasm-panel" id="wasm-order-summary"
+                 aria-live="polite">
+            </div>
+
+            <button type="button" id="wasm-reset-btn">
+                Start Another Order
+            </button>
+        </div>
+
+        <p class="wasm-disclaimer">
+            Interactive portfolio demo only.
+            No real orders or payments are processed.
+        </p>
+
+    </div>
+</div>
+
                                 </div>
                             </div>
                         </div>

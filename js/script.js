@@ -337,3 +337,256 @@ themeToggle.addEventListener("click", () => {
         // Storage blocked: the theme still switches, it just won't be remembered
     }
 });
+
+// ----- Wasm Interactive Demo -----
+
+// Sample data for demonstration purposes only
+const wasmProfessionals = [
+    {
+        id: 1,
+        name: "Osamah Yousuf",
+        service: "logo",
+        rating: 4.25,
+        price: 960,
+        skill: "Brand identity design"
+    },
+    {
+        id: 2,
+        name: "Amal Alanezy",
+        service: "logo",
+        rating: 4.75,
+        price: 750,
+        skill: "Color specialist"
+    },
+    {
+        id: 3,
+        name: "Sara Ahmed",
+        service: "logo",
+        rating: 3.8,
+        price: 800,
+        skill: "Visual design"
+    },
+    {
+        id: 4,
+        name: "Mohammad Ali",
+        service: "web",
+        rating: 4.8,
+        price: 1200,
+        skill: "Responsive website design"
+    },
+    {
+        id: 5,
+        name: "Elaf Alharbi",
+        service: "content",
+        rating: 4.6,
+        price: 450,
+        skill: "Marketing content"
+    }
+];
+
+
+// Get the Wasm demo elements
+
+const wasmService =
+    document.getElementById("wasm-service");
+
+const wasmDetails =
+    document.getElementById("wasm-details");
+
+const wasmSearchBtn =
+    document.getElementById("wasm-search-btn");
+
+const wasmFeedback =
+    document.getElementById("wasm-feedback");
+
+const wasmResults =
+    document.getElementById("wasm-results");
+
+const wasmProfessionalList =
+    document.getElementById("wasm-professionals");
+
+const wasmOrder =
+    document.getElementById("wasm-order");
+
+const wasmOrderSummary =
+    document.getElementById("wasm-order-summary");
+
+const wasmResetBtn =
+    document.getElementById("wasm-reset-btn");
+
+// Display professionals that match the selected service
+function findWasmProfessionals() {
+
+    const selectedService = wasmService.value;
+
+    // Remove previous results
+    wasmProfessionalList.innerHTML = "";
+    wasmFeedback.textContent = "";
+    wasmResults.hidden = true;
+    wasmOrder.hidden = true;
+    wasmOrderSummary.innerHTML = "";
+
+    // Check that a service was selected
+    if (selectedService === "") {
+        wasmFeedback.textContent =
+            "Please select a service first.";
+        return;
+    }
+
+    // Filter professionals by service category
+    const matchingProfessionals = wasmProfessionals.filter(
+        professional => professional.service === selectedService
+    );
+
+    // Handle the case where no professionals match
+    if (matchingProfessionals.length === 0) {
+        wasmFeedback.textContent =
+            "No professionals are available for this service.";
+        return;
+    }
+
+    // Create a card for each matching professional
+    matchingProfessionals.forEach(professional => {
+
+        const card = document.createElement("div");
+
+        card.classList.add("wasm-professional");
+
+        card.innerHTML = `
+            <h6>${professional.name}</h6>
+
+            <p class="wasm-rating">
+                Rating: ${professional.rating} / 5
+            </p>
+
+            <p>${professional.skill}</p>
+
+            <p class="wasm-price">
+                ${professional.price} SAR
+            </p>
+
+            <button type="button"
+                    data-id="${professional.id}">
+                Choose
+            </button>
+        `;
+
+        wasmProfessionalList.appendChild(card);
+    });
+
+    // Make the results visible
+    wasmResults.hidden = false;
+}
+
+// Create a simulated order for the chosen professional
+function createWasmOrder(professionalId) {
+
+    // Find the selected professional
+    const professional = wasmProfessionals.find(
+        person => person.id === professionalId
+    );
+
+    // Stop if the ID is invalid
+    if (!professional) {
+        return;
+    }
+
+    // Get the readable service name from the dropdown
+    const serviceName =
+        wasmService.options[wasmService.selectedIndex].textContent;
+
+    const serviceDetails = wasmDetails.value.trim();
+    console.log("Raw value:", JSON.stringify(wasmDetails.value));
+    console.log("Trimmed value:", JSON.stringify(serviceDetails));
+    console.log("Length:", serviceDetails.length);
+
+    // Generate a sample order number
+    const orderNumber = "WASM-" + Date.now().toString().slice(-6);
+
+    // A newly created order starts at zero progress
+    const progress = 0;
+
+    wasmOrderSummary.innerHTML = `
+        <div class="wasm-order-heading">
+            <strong>${serviceName}</strong>
+            <strong>${progress}%</strong>
+        </div>
+
+        <p>By ${professional.name}</p>
+
+        <progress class="wasm-progress"
+                  aria-label="Order progress"
+                  value="${progress}"
+                  max="100">
+        </progress>
+
+        <p>Order ID: ${orderNumber}</p>
+
+        <p>Estimated price: ${professional.price} SAR</p>
+
+        <p id="wasm-order-details"></p>
+
+        <p class="wasm-success">
+            Demo order created successfully!
+        </p>
+    `;
+
+    // Safely display the details entered by the visitor
+    document.getElementById("wasm-order-details").textContent =
+        "Details: " + (serviceDetails || "No details provided.");
+
+    // Hide the professional list and show the order
+    wasmResults.hidden = true;
+    wasmOrder.hidden = false;
+}
+
+// Reset the Wasm demo to its initial state
+function resetWasmDemo() {
+
+    // Clear the selected service and details
+    wasmService.value = "";
+    wasmDetails.value = "";
+
+    // Clear previous messages and generated content
+    wasmFeedback.textContent = "";
+    wasmProfessionalList.innerHTML = "";
+    wasmOrderSummary.innerHTML = "";
+
+    // Hide both results and order sections
+    wasmResults.hidden = true;
+    wasmOrder.hidden = true;
+}
+
+// Search button
+wasmSearchBtn.addEventListener("click", findWasmProfessionals);
+
+// Handle dynamically created Choose buttons
+wasmProfessionalList.addEventListener("click", function(event) {
+
+    const button = event.target.closest("button[data-id]");
+
+    // Ignore clicks that are not on a Choose button
+    if (!button) {
+        return;
+    }
+
+    // Convert the button's data-id from a string to a number
+    const professionalId = Number(button.dataset.id);
+
+    // Create the order
+    createWasmOrder(professionalId);
+});
+
+// Clear old results if the selected service changes
+wasmService.addEventListener("change", function() {
+
+    wasmFeedback.textContent = "";
+    wasmProfessionalList.innerHTML = "";
+    wasmOrderSummary.innerHTML = "";
+
+    wasmResults.hidden = true;
+    wasmOrder.hidden = true;
+});
+
+// Reset button
+wasmResetBtn.addEventListener("click", resetWasmDemo);

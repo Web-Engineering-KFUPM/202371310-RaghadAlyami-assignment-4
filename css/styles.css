@@ -584,3 +584,197 @@ footer {
     color: var(--text);
     border-color: var(--border);
 }
+
+/* ---------- Wasm Interactive Demo ---------- */
+
+.wasm-demo {
+    --wasm-maroon: #701e18;
+    --wasm-teal: #0b4151;
+    --wasm-bg: #f5f5f5;
+    --wasm-card: #ffffff;
+    --wasm-text: #222222;
+    --wasm-muted: #666666;
+    --wasm-border: #cccccc;
+
+    margin-top: 20px;
+    background-color: var(--wasm-bg);
+    color: var(--wasm-text);
+    border: 1px solid var(--wasm-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.wasm-header {
+    background-color: var(--wasm-maroon);
+    color: white;
+    padding: 18px;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.wasm-logo {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.wasm-header h5 {
+    font-size: 22px;
+    margin: 4px 0;
+    color: white;
+}
+
+.wasm-body {
+    padding: 15px;
+}
+
+.wasm-body h5 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 18px 0 12px;
+}
+
+.wasm-demo .wasm-intro {
+    font-size: 14px;
+    color: var(--wasm-muted);
+    margin-bottom: 15px;
+}
+
+.wasm-panel {
+    background-color: var(--wasm-card);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.wasm-demo label {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.wasm-demo select,
+.wasm-demo textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    font: inherit;
+    font-size: 14px;
+    background-color: var(--wasm-card);
+    color: var(--wasm-text);
+    border: 1px solid var(--wasm-border);
+    border-radius: 6px;
+}
+
+.wasm-demo button {
+    width: 100%;
+    background-color: var(--wasm-teal);
+    color: white;
+    font-size: 15px;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.wasm-demo button:hover {
+    background-color: #062c38;
+}
+
+.wasm-demo #wasm-feedback {
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Professional cards */
+
+#wasm-professionals {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.wasm-professional {
+    background-color: var(--wasm-card);
+    border: 1px solid var(--wasm-teal);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.wasm-demo .wasm-professional h6 {
+    font-family: Georgia, serif;
+    color: var(--wasm-maroon);
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.wasm-professional p {
+    font-size: 14px;
+}
+
+.wasm-rating {
+    color: var(--wasm-muted);
+}
+
+.wasm-price {
+    font-weight: bold;
+    margin: 10px 0 !important;
+}
+
+/* Order status */
+
+.wasm-order-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.wasm-progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 12px 0;
+    accent-color: var(--wasm-teal);
+}
+
+.wasm-success {
+    color: #397342;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.wasm-demo .wasm-disclaimer {
+    font-size: 12px;
+    color: var(--wasm-muted);
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Dark mode compatibility */
+
+[data-theme="dark"] .wasm-demo {
+    --wasm-bg: #211e20;
+    --wasm-card: #302a2d;
+    --wasm-text: #f3eeec;
+    --wasm-muted: #cfc4c0;
+    --wasm-border: #64565b;
+}
+
+[data-theme="dark"] .wasm-demo select,
+[data-theme="dark"] .wasm-demo textarea {
+    background-color: var(--wasm-card);
+    color: var(--wasm-text);
+    border-color: var(--wasm-border);
+}
+
+[data-theme="dark"] .wasm-demo .wasm-professional h6 {
+    color: #efa59d;
+}
+
+[data-theme="dark"] .wasm-professional {
+    border-color: var(--wasm-border);
+}
+
+[data-theme="dark"] .wasm-success {
+    color: #9ed99f;
+}
