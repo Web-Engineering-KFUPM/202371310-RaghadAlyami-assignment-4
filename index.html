@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghad Alyami | Portfolio</title>
+    <meta name="description" content="Portfolio of Raghad Alyami, a Computer Science student at KFUPM, featuring projects, live GitHub data and contact details.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+    // Apply the theme before the page is drawn, so it never flashes light first.
+    // Saved choice wins; otherwise follow the device's light/dark setting.
+    try {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    } catch (e) {
+        // localStorage can be blocked (e.g. strict privacy mode): the site stays light
+    }
+</script>
+</head>
+
+<body>
+    <header>
+        <h1>Raghad Alyami</h1>
+        <p>Computer Science student exploring software and web development.</p>
+
+        <nav>
+            <a href="#about">About Me</a>
+            <a href="#github">GitHub</a>
+            <a href="#projects">Projects</a> 
+            <a href="#quote">Quote</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle">🌙 Dark mode</button>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+
+            <p id="greeting">Hello, I'm Raghad!</p>
+
+            <p>
+                I'm a passionate Computer Science student with a strong interest in web development and software engineering.
+                I enjoy creating innovative solutions and learning new technologies to enhance my skills.
+            </p>
+            </section>
+<section class="github-section" id="github">
+    <h2>My GitHub</h2>
+    <p class="github-intro">Live data from my GitHub profile, loaded with the GitHub API.</p>
+
+    <div class="github-card">
+        <!-- aria-live makes screen readers announce the result -->
+        <div aria-live="polite">
+
+            <!-- 1. Loading state -->
+            <div class="github-loading" id="github-loading" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Loading GitHub profile…</span>
+            </div>
+
+            <!-- 2. Success state -->
+            <div class="github-profile" id="github-profile" hidden>
+                <img id="github-avatar" alt="" width="88" height="88">
+                <div>
+                    <h3 id="github-name"></h3>
+                    <p class="github-bio" id="github-bio"></p>
+                    <ul class="tech-list" id="github-stats"></ul>
+                    <a class="btn btn-primary" id="github-link" href="https://github.com/Raghad25B" target="_blank" rel="noopener">View profile on GitHub</a>
+                </div>
+            </div>
+
+            <!-- 3. Error state -->
+            <div class="github-error" id="github-error" role="alert" hidden>
+                <strong>Couldn't load my GitHub profile.</strong>
+                <p id="github-error-message"></p>
+            </div>
+
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="github-retry-btn" hidden>Try again</button>
+    </div>
+</section>
+                        <section id="projects">
+                <div class="projects-header">
+                    <h2>My Projects</h2>
+                    <button type="button" class="btn btn-secondary" id="toggle-all-btn">Expand all</button>
+                </div>
+
+                
+
+                <div class="project-container">
+
+                    <!-- Project 1 -->
+                    <article class="project">
+                        <img src="assets/images/Wasm.webp"
+     alt="Wasm interface presentation and project poster"
+     width="630" height="840" loading="lazy">
+
+                        <div class="card-body">
+                            <h3>Wasm [Creative Services App]</h3>
+                            <p class="card-summary">A mobile app design connecting small businesses with creative professionals.</p>
+
+                            <button type="button" class="btn toggle-btn" aria-expanded="false" aria-controls="details-1">
+                                <span class="toggle-label">Show details</span>
+                                <span class="chevron" aria-hidden="true"></span>
+                            </button>
+
+                            <div class="card-details" id="details-1">
+                                <div class="card-details-inner">
+                                    <h4>Tools</h4>
+                                    <ul class="tech-list">
+                                        <li>Figma</li>
+                                    </ul>
+                                    <h4>About</h4>
+                                    <p>
+                                        A mobile application project designed to connect small business owners with creative professionals.
+                                        It helps business owners find professionals for their branding and creative needs, while allowing
+                                        professionals to showcase their work and services.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project">
+                        <img src="assets/images/pedestrian-light.webp"
+     alt="FPGA board used for a pedestrian light project"
+     width="503" height="840" loading="lazy">
+
+                        <div class="card-body">
+                            <h3>FPGA Pedestrian Light</h3>
+                            <p class="card-summary">A pedestrian crossing signal built on an FPGA board.</p>
+
+                            <button type="button" class="btn toggle-btn" aria-expanded="false" aria-controls="details-2">
+                                <span class="toggle-label">Show details</span>
+                                <span class="chevron" aria-hidden="true"></span>
+                            </button>
+
+                            <div class="card-details" id="details-2">
+                                <div class="card-details-inner">
+                                    <h4>Tools</h4>
+                                    <ul class="tech-list">
+                                        <li>Verilog</li>
+                                        <li>FPGA board</li>
+                                    </ul>
+                                    <h4>About</h4>
+                                    <p>
+                                        A simple pedestrian light project implemented on an FPGA board to simulate
+                                        pedestrian crossing signals. The project applied digital logic concepts to a practical hardware application.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+            
+            <section class="quote-section" id="quote">
+    <h2>Quote of the Moment</h2>
+    <p class="quote-intro">A bit of inspiration while you're here. Press the button for a new one.</p>
+
+    <div class="quote-card">
+        <!-- aria-live makes screen readers announce new quotes and errors -->
+        <div id="quote-status" aria-live="polite">
+
+            <!-- 1. Loading state -->
+            <div class="quote-loading" id="quote-loading" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Loading a quote…</span>
+            </div>
+
+            <!-- 2. Success state -->
+            <figure class="quote-content" id="quote-content" hidden>
+                <blockquote class="quote-text" id="quote-text"></blockquote>
+                <figcaption class="quote-author" id="quote-author"></figcaption>
+            </figure>
+
+            <!-- 3. Error state -->
+            <div class="quote-error" id="quote-error" role="alert" hidden>
+                <strong>Couldn't load a quote.</strong>
+                <p id="quote-error-message"></p>
+            </div>
+
+        </div>
+
+        <div class="quote-actions">
+            <button type="button" class="btn btn-primary" id="new-quote-btn">New quote</button>
+            <span class="quote-source">Quotes from <a href="https://dummyjson.com/docs/quotes" target="_blank" rel="noopener">DummyJSON</a></span>
+        </div>
+    </div>
+</section>
+
+            <section id="contact">
+                <h2>Contact Me</h2>
+                <p>This is a demonstration form. Messages are not sent.</p>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+
+                    <p id="form-feedback" role="status"></p>
+                </form>
+            </section>
+    </main>
+    
+     <footer>
+        <p>&copy; 2026 Raghad Alyami.</p>
+     </footer>
+     
+     <script src="js/script.js"></script>
+
+</body>
+</html>
